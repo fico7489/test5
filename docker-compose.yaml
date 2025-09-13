@@ -12,7 +12,4 @@ services:
         build: ./.docker/php
         volumes:
             - ./:/var/www/html
-    alpine:
-        container_name: test5_alpine
-        build: ./.docker/alpine
-        
+
