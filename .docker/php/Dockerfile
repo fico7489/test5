@@ -11,10 +11,11 @@ RUN composer global require laravel/installer \
     && chmod +x /usr/local/composer/vendor/bin/laravel
 ENV PATH="${PATH}:/usr/local/composer/vendor/bin"
 
-# Change www-data to 1000:1000
-RUN addgroup -g 1000 -S host-group \
-    && adduser -u 1000 -G host-group -D host-user \
-    && addgroup www-data host-group
+# Create host use and add to group www-data
+RUN addgroup -g 1000 -S host \
+    && adduser -u 1000 -G host -D host \
+    && addgroup host www-data
 
 #set www-data user for php processes
-USER www-data
+USER host
+
