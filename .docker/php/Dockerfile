@@ -11,7 +11,7 @@ RUN composer global require laravel/installer \
     && chmod +x /usr/local/composer/vendor/bin/laravel
 ENV PATH="${PATH}:/usr/local/composer/vendor/bin"
 
-# Create host use and add to group www-data
+# Create host user and add to group www-data
 RUN addgroup -g 1000 -S host \
     && adduser -u 1000 -G host -D host \
     && addgroup host www-data
