@@ -16,6 +16,9 @@ RUN addgroup -g 1000 -S host \
     && adduser -u 1000 -G host -D host \
     && addgroup host www-data
 
+#Install mysql driver
+RUN docker-php-ext-install pdo pdo_mysql
+
 #set www-data user for php processes
 USER host
 

@@ -13,3 +13,19 @@ services:
         volumes:
             - ./:/var/www/html
 
+    mysql:
+      container_name: test5_mysql
+      build: ./.docker/mysql
+      environment:
+        - "MYSQL_ROOT_PASSWORD=root"
+        - "MYSQL_DATABASE=test5"
+        - "MYSQL_USER=test5"
+        - "MYSQL_PASSWORD=test5"
+      volumes:
+        - mysql_data:/var/lib/mysql
+        - ./:/app
+      ports:
+        - "33060:3306"
+
+volumes:
+  mysql_data:
